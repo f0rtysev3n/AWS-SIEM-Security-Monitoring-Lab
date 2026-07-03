@@ -1,0 +1,5 @@
+``` Detection 05: CloudTrail logging stopped or trail deleted
+    Source: CloudTrail | MITRE ATT&CK: T1562.008 (Disable Cloud Logs)
+    Trigger: any result -- treat as high severity ```
+index=aws sourcetype=aws:cloudtrail eventName IN (StopLogging, DeleteTrail, UpdateTrail)
+| table _time, eventName, userIdentity.arn, requestParameters.name, sourceIPAddress

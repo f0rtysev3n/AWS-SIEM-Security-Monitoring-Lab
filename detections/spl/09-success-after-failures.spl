@@ -1,0 +1,8 @@
+``` Detection 09: Successful SSH login after failure burst (correlation)
+    Source: Linux auth logs | MITRE ATT&CK: T1078 (Valid Accounts)
+    Logic: success from an IP that had >= 10 failures in the prior hour ```
+index=oslogs sourcetype=linux_secure ("Failed password" OR "Accepted password" OR "Accepted publickey")
+| rex "(?<outcome>Failed|Accepted) (password|publickey) for (invalid user )?(?<user>\S+) from (?<src_ip>\S+)"
+| streamstats time_window=1h count(eval(outcome="Failed")) as recent_failures by src_ip
+| where outcome="Accepted" AND recent_failures >= 10
+| table _time, host, user, src_ip, recent_failures

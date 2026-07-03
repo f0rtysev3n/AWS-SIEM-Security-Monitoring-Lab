@@ -1,0 +1,5 @@
+``` Detection 10: New local user created / sudoers modified
+    Source: Linux syslog | MITRE ATT&CK: T1136 (Create Account)
+    Trigger: any result ```
+index=oslogs (sourcetype=linux_secure OR sourcetype=syslog) ("useradd" OR "new user" OR "usermod" OR "sudoers")
+| table _time, host, _raw

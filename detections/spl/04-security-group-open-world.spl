@@ -1,0 +1,7 @@
+``` Detection 04: Security group opened to 0.0.0.0/0
+    Source: CloudTrail | MITRE ATT&CK: T1562 (Impair Defenses)
+    Trigger: any result ```
+index=aws sourcetype=aws:cloudtrail eventName=AuthorizeSecurityGroupIngress
+| spath output=cidr path=requestParameters.ipPermissions.items{}.ipRanges.items{}.cidrIp
+| search cidr="0.0.0.0/0"
+| table _time, userIdentity.arn, requestParameters.groupId, cidr, sourceIPAddress

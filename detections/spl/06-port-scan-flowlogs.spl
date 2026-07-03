@@ -1,0 +1,8 @@
+``` Detection 06: Port scan -- one source hitting many rejected ports
+    Source: VPC Flow Logs | MITRE ATT&CK: T1046 (Network Service Discovery)
+    Trigger: >= 20 distinct rejected dest ports in 5 min ```
+index=network sourcetype=aws:cloudwatchlogs:vpcflow action=REJECT
+| bin _time span=5m
+| stats dc(dest_port) as distinct_ports count as rejects by _time, src_ip, dest_ip
+| where distinct_ports >= 20
+| sort - distinct_ports

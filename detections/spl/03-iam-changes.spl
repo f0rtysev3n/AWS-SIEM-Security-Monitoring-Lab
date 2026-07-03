@@ -1,0 +1,5 @@
+``` Detection 03: IAM user/policy created or modified
+    Source: CloudTrail | MITRE ATT&CK: T1098 (Account Manipulation)
+    Trigger: any result ```
+index=aws sourcetype=aws:cloudtrail eventName IN (CreateUser, DeleteUser, CreateAccessKey, AttachUserPolicy, AttachRolePolicy, PutUserPolicy, PutRolePolicy, CreatePolicy, UpdateAssumeRolePolicy)
+| table _time, eventName, userIdentity.arn, requestParameters.userName, requestParameters.policyArn, sourceIPAddress

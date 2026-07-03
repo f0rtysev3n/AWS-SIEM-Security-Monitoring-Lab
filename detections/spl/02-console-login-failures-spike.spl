@@ -1,0 +1,7 @@
+``` Detection 02: Console login failure spike / password spraying
+    Source: CloudTrail | MITRE ATT&CK: T1110 (Brute Force)
+    Trigger: failures >= 5 in 15 min from one IP ```
+index=aws sourcetype=aws:cloudtrail eventName=ConsoleLogin "responseElements.ConsoleLogin"=Failure
+| bin _time span=15m
+| stats count as failures dc(userIdentity.userName) as distinct_users by _time, sourceIPAddress
+| where failures >= 5

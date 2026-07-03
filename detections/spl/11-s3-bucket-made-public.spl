@@ -1,0 +1,5 @@
+``` Detection 11: S3 bucket policy/ACL made public
+    Source: CloudTrail | MITRE ATT&CK: T1530 (Data from Cloud Storage)
+    Trigger: any result ```
+index=aws sourcetype=aws:cloudtrail eventName IN (PutBucketPolicy, PutBucketAcl, DeletePublicAccessBlock, PutBucketPublicAccessBlock)
+| table _time, eventName, userIdentity.arn, requestParameters.bucketName, sourceIPAddress

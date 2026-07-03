@@ -1,0 +1,6 @@
+``` Detection 01: Root account console login
+    Source: CloudTrail | MITRE ATT&CK: T1078 (Valid Accounts)
+    Trigger: any result ```
+index=aws sourcetype=aws:cloudtrail eventName=ConsoleLogin "userIdentity.type"=Root
+| stats count min(_time) as first_seen max(_time) as last_seen by sourceIPAddress, userAgent
+| convert ctime(first_seen) ctime(last_seen)

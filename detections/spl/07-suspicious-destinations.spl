@@ -1,0 +1,7 @@
+``` Detection 07: Traffic to known-bad / watchlist IPs
+    Source: VPC Flow Logs + lookup | MITRE ATT&CK: T1071 (Application Layer Protocol)
+    Requires: threat_intel_ips.csv lookup (ip, source, note) ```
+index=network sourcetype=aws:cloudwatchlogs:vpcflow action=ACCEPT
+| lookup threat_intel_ips ip as dest_ip OUTPUT source as ti_source, note
+| where isnotnull(ti_source)
+| stats count sum(bytes) as bytes by src_ip, dest_ip, dest_port, ti_source, note
