@@ -2,7 +2,7 @@
 
 A hands-on, self-built Security Operations lab on AWS: centralized log collection from **3 log sources** into a SIEM, with **10+ alerts investigated** end-to-end using log correlation and threat-detection workflows mapped to **MITRE ATT&CK**.
 
-> **Why I built this:** To gain practical SOC analyst experience -- ingesting real cloud telemetry, writing detections, triaging alerts, and documenting investigations the way a production SOC would.
+> **Why I built this:** To build hands-on security-operations depth alongside my network security work — ingesting real cloud telemetry, writing detections, and documenting investigations the way a production SOC would.
 
 ---
 
@@ -100,6 +100,6 @@ Each alert was triaged with a consistent workflow: **detect -> scope (who/what/w
 
 ## Author
 
-**Kashaf Ali** -- Network & Security Engineer | SOC L1 | CEH (Practical), AWS Certified
+**Kashaf Ali** -- Network & Security Engineer
 
 [LinkedIn](https://www.linkedin.com/in/47kashaf/) . [Portfolio](https://f0rtysev3n.github.io/portfolio/) . [GitHub](https://github.com/f0rtysev3n)
